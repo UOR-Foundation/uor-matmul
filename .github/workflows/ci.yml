@@ -56,7 +56,7 @@ jobs:
           GIT_INDEX_FILE="$temp/index" git read-tree "$HEAD_SHA"
           GIT_INDEX_FILE="$temp/index" git update-index --force-remove GOVERNANCE.md
           defect=$(GIT_INDEX_FILE="$temp/index" git write-tree)
-          if check_docs "$defect"; then
+          if (check_docs "$defect"); then
             echo 'Governance deletion control was not rejected' >&2
             exit 1
           fi
